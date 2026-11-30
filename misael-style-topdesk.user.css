@@ -2,7 +2,7 @@
 /* ==UserStyle==
 @name           misael style (TopDesk)
 @namespace      local.topdesk.corporate-trust
-@version        1.0.0
+@version        1.0.1
 @description    Corporate Trust visual theme for the TOPdesk operator section.
 @homepageURL    https://github.com/TOPdesk/operator-recoloring
 @supportURL     https://github.com/TOPdesk/operator-recoloring/issues
@@ -1248,14 +1248,17 @@
 
 	/* Main pages widget / Tile widgets */
 	[guielement^='widget_page_image_button'] {
-		background: var(--primary);
 		--filter: var(--on-primary-filter);
 	}
-	[guielement^='widget_page_image_button']:hover {
-		background: var(--primary-muted);
+	/* TOPdesk uses the same prefix for the tile caption. Color the icon container only. */
+	[guielement^='widget_page_image_button']:has(> [guielement='icon']) {
+		background-color: var(--primary);
 	}
-	[guielement^='widget_page_image_button']:active {
-		background: var(--background);
+	[guielement^='widget_page_image_button']:has(> [guielement='icon']):hover {
+		background-color: var(--primary-muted);
+	}
+	[guielement^='widget_page_image_button']:has(> [guielement='icon']):active {
+		background-color: var(--background);
 		border: 1px solid var(--primary);
 		--filter: var(--on-background-filter);
 	}
@@ -1910,8 +1913,8 @@
 		content: '';
 		position: absolute;
 		border-radius: 50%;
-		top: 4px;
-		left: 4px;
+		inset: 0;
+		margin: auto;
 		width: 8px;
 		height: 8px;
 		background: currentColor;
@@ -10745,8 +10748,8 @@
 		content: '';
 		position: absolute;
 		border-radius: 50%;
-		top: 4px;
-		left: 4px;
+		inset: 0;
+		margin: auto;
 		width: 8px;
 		height: 8px;
 		background: currentColor;
